@@ -239,6 +239,30 @@ class ProhibitedTermsScanner:
         }
 
 
+ASCII_MARKERS = {"\u2713": "OK", "\u2717": "X"}
+
+
+def console_safe(text: str, encoding: str | None) -> str:
+    """Make ``text`` printable on a console with ``encoding``.
+
+    A Windows console often uses cp1252, which has no check or cross mark, so
+    printing the report raised UnicodeEncodeError (#6). There the marks become
+    ASCII, and any other character the console cannot show becomes "?".
+    """
+    encoding = encoding or "utf-8"
+    try:
+        text.encode(encoding)
+        return text
+    except (UnicodeEncodeError, LookupError):
+        pass
+    for mark, ascii_mark in ASCII_MARKERS.items():
+        text = text.replace(mark, ascii_mark)
+    try:
+        return text.encode(encoding, errors="replace").decode(encoding)
+    except LookupError:
+        return text.encode("ascii", errors="replace").decode("ascii")
+
+
 def main():
     """Main CLI entry point."""
     parser = argparse.ArgumentParser(
@@ -266,7 +290,7 @@ def main():
 
         print(json.dumps(scanner.report_json(), indent=2))
     else:
-        print(scanner.report_violations())
+        print(console_safe(scanner.report_violations(), getattr(sys.stdout, "encoding", None)))
 
     # Exit with error code if violations found
     sys.exit(1 if violation_count > 0 else 0)

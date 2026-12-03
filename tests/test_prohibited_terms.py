@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.scan_prohibited_terms import ProhibitedTermsScanner
+from scripts.scan_prohibited_terms import ProhibitedTermsScanner, console_safe, main
 
 
 def test_scanner_initialization():
@@ -149,3 +149,35 @@ def test_scanner_multiple_violations():
         violation_count = scanner.scan()
 
         assert violation_count >= 2
+
+
+def test_console_safe_keeps_marks_on_a_utf8_console():
+    text = "\u2713 No prohibited terms found.\n"
+    assert console_safe(text, "utf-8") == text
+
+
+def test_console_safe_uses_ascii_marks_on_cp1252():
+    """#6: a cp1252 Windows console cannot encode the check or cross mark."""
+    text = "\u2713 No prohibited terms found.\n"
+    assert console_safe(text, "cp1252") == "OK No prohibited terms found.\n"
+    report = console_safe("\u2717 Found 1 prohibited term violation(s):\n", "cp1252")
+    assert report.startswith("X Found 1")
+    report.encode("cp1252")
+
+
+def test_main_prints_the_report_on_a_cp1252_console(monkeypatch):
+    """The scanner's text report no longer crashes on a cp1252 console (#6)."""
+    import io
+    import sys
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        Path(tmpdir, "clean.py").write_text("# Clean file\n")
+        buffer = io.BytesIO()
+        console = io.TextIOWrapper(buffer, encoding="cp1252")
+        monkeypatch.setattr(sys, "stdout", console)
+        monkeypatch.setattr(sys, "argv", ["scan_prohibited_terms.py", "--root", tmpdir])
+        with pytest.raises(SystemExit) as exit_info:
+            main()
+        console.flush()
+        assert exit_info.value.code == 0
+        assert buffer.getvalue().decode("cp1252").startswith("OK No prohibited terms found.")
