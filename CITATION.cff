@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use ZP42, please cite it as below."
+title: "ZP42 — Zeroth Protocol 42: Cyber Reasoning System"
+type: software
+authors:
+  - family-names: Hatami
+    given-names: Naquib
+license: MIT
+repository-code: "https://github.com/iQs-Group/zp-42"
+version: 0.1.0

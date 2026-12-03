@@ -1,5 +1,14 @@
 # ZP42 Cyber Reasoning System
 
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-0043fd.svg"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-0043fd.svg">
+  <img alt="Status: alpha" src="https://img.shields.io/badge/status-alpha-orange.svg">
+  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
+</p>
+
+**Invented by [Naquib Hatami](https://naquibhatami.com/). Published as open source under the MIT License.**
+
 **ZP42** (Zeroth Protocol 42) is a cyber reasoning system for defensive, active-defense, and sovereign-authorized workflows.
 
 ## Project Identity
@@ -81,6 +90,17 @@ python scripts/scan_prohibited_terms.py --root .
 
 ZP42 is open-source software released under the **MIT License** by Naquib Hatami. See the [`LICENSE`](LICENSE) file. You are free to use, modify, and distribute it under the terms of that licence.
 
+## Contributing
+
+Contributions are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), then pick an issue labelled
+[`good first issue`](https://github.com/iQs-Group/zp-42/labels/good%20first%20issue).
+Questions go to [Discussions](https://github.com/iQs-Group/zp-42/discussions).
+Security reports: [`SECURITY.md`](SECURITY.md).
+
 ## Governance
 
 All ZP42 operations are logged for audit purposes. See `governance/` for audit schema and logging implementation.
+
+## Author
+
+Invented and authored by **Naquib Hatami**. If ZP42 is useful to you, a ⭐ is appreciated.
