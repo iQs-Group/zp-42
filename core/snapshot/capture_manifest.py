@@ -100,7 +100,7 @@ class ManifestCapture:
         # Hash each file
         for file_path in sorted(files):
             if file_path.is_file():
-                relative_path = str(file_path.relative_to(directory_path))
+                relative_path = file_path.relative_to(directory_path).as_posix()
                 try:
                     file_hash = self.hash_file(file_path)
                     manifest["files"][relative_path] = {
